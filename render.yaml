@@ -1,0 +1,16 @@
+services:
+  - type: worker
+    name: tripod-updater
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python scheduler.py
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false        # set manually in Render dashboard
+      - key: GITHUB_TOKEN
+        sync: false        # set manually in Render dashboard
+      - key: GITHUB_USER
+        value: djCorpenterprise
+      - key: ODDS_API_KEY
+        sync: false        # optional - get free key at the-odds-api.com
+    plan: free             # free tier - 750 hrs/month, enough for this
